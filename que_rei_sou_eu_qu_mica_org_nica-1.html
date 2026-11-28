@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Que Rei Sou Eu? - Edição Química Orgânica</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Google Fonts: Cinzel & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Fira Code', 'monospace']
+          },
+          colors: {
+            royal: {
+              950: '#060913',
+              900: '#0f172a',
+              800: '#1e1b4b',
+              700: '#2e1065',
+              600: '#3730a3',
+              500: '#4f46e5'
+            },
+            gold: {
+              300: '#fde047',
+              400: '#facc15',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Glow & Glassmorphism Effects */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+    
+    .glass-card-hover {
+      transition: all 0.3s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.6);
+      box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.2);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .royal-gradient-bg {
+      background: radial-gradient(circle at top center, #1e1b4b 0%, #090d16 80%);
+    }
+
+    /* Print styles for classroom cards */
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .printable-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 15px !important;
+      }
+      .printable-card {
+        border: 2px solid #000 !important;
+        border-radius: 8px !important;
+        padding: 12px !important;
+        background: #fff !important;
+        color: #000 !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+
+    @media screen {
+      .print-only {
+        display: none;
+      }
+    }
+
+    /* Pulse Glow Animation */
+    @keyframes crownPulse {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6)); }
+      50% { filter: drop-shadow(0 0 15px rgba(250, 204, 21, 0.9)); }
+    }
+    .crown-glow {
+      animation: crownPulse 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+
+<body class="royal-gradient-bg text-slate-100 min-h-screen font-sans antialiased selection:bg-gold-500 selection:text-royal-950 flex flex-col">
+
+  <!-- TOP HEADER / NAV BAR -->
+  <header class="no-print sticky top-0 z-40 bg-royal-950/80 backdrop-blur-md border-b border-amber-500/20 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('quem-sou-eu')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 to-yellow-400 flex items-center justify-center text-royal-950 text-xl font-black shadow-lg shadow-amber-500/20 crown-glow">
+          <i class="fa-solid font-bold fa-crown"></i>
+        </div>
+        <div>
+          <h1 class="font-serif font-black text-lg md:text-xl gold-gradient-text tracking-wide leading-tight">
+            QUE REI SOU EU?
+          </h1>
+          <p class="text-xs text-amber-300/80 font-medium tracking-wider uppercase">Edição Química Orgânica (20 Funções)</p>
+        </div>
+      </div>
+
+      <!-- Player Score / Status Stats -->
+      <div class="flex items-center gap-2 md:gap-4 bg-royal-900/90 border border-amber-500/30 px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold">
+        <div class="flex items-center gap-1.5 text-amber-400" title="Coroas de Ouro (Pontuação)">
+          <i class="fa-solid fa-crown text-yellow-400"></i>
+          <span id="score-display">0</span>
+        </div>
+        <div class="w-px h-4 bg-amber-500/30"></div>
+        <div class="flex items-center gap-1.5 text-orange-400" title="Sequência de Acertos">
+          <i class="fa-solid fa-fire"></i>
+          <span id="streak-display">0</span>
+        </div>
+        <div class="w-px h-4 bg-amber-500/30"></div>
+        <div class="flex items-center gap-1.5 text-emerald-400" title="Reis Desvendados">
+          <i class="fa-solid fa-trophy"></i>
+          <span id="victories-display">0</span>
+        </div>
+      </div>
+
+      <!-- Global Controls -->
+      <div class="flex items-center gap-2">
+        <button id="sound-btn" onclick="toggleSound()" class="p-2 w-9 h-9 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-amber-400 border border-amber-500/30 flex items-center justify-center transition-all" title="Alternar Som">
+          <i class="fa-solid fa-volume-high" id="sound-icon"></i>
+        </button>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-royal-950 font-bold text-xs md:text-sm flex items-center gap-1.5 transition-all shadow-md shadow-amber-600/30" title="Imprimir Cartas da Sala de Aula">
+          <i class="fa-solid fa-print"></i>
+          <span class="hidden sm:inline">Imprimir</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- MAIN NAVIGATION TABS -->
+    <nav class="max-w-7xl mx-auto flex items-center justify-center sm:justify-start gap-1 sm:gap-2 mt-3 pt-2 border-t border-slate-800 text-xs sm:text-sm overflow-x-auto">
+      <button id="tab-btn-quem-sou-eu" onclick="switchTab('quem-sou-eu')" class="tab-btn active px-3 sm:px-4 py-2 rounded-t-lg font-bold flex items-center gap-2 border-b-2 transition-all">
+        <i class="fa-solid fa-chess-king text-amber-400"></i>
+        <span>1. Adivinhe o Rei</span>
+      </button>
+      <button id="tab-btn-duelo" onclick="switchTab('duelo')" class="tab-btn px-3 sm:px-4 py-2 rounded-t-lg font-semibold flex items-center gap-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all">
+        <i class="fa-solid fa-bolt text-yellow-400"></i>
+        <span>2. Duelo dos Reinos (Quiz)</span>
+      </button>
+      <button id="tab-btn-compendio" onclick="switchTab('compendio')" class="tab-btn px-3 sm:px-4 py-2 rounded-t-lg font-semibold flex items-center gap-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all">
+        <i class="fa-solid fa-book-bookmark text-indigo-400"></i>
+        <span>3. Salão dos Reis (Compêndio)</span>
+      </button>
+      <button id="tab-btn-sala-aula" onclick="switchTab('sala-aula')" class="tab-btn px-3 sm:px-4 py-2 rounded-t-lg font-semibold flex items-center gap-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all">
+        <i class="fa-solid fa-chalkboard-user text-emerald-400"></i>
+        <span>4. Sala de Aula & Cartas</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- APP CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 no-print">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: MODO QUEM SOU EU? (ADIVINHAÇÃO)    -->
+    <!-- ========================================== -->
+    <section id="tab-quem-sou-eu" class="space-y-6">
+      
+      <!-- Top Banner Status -->
+      <div class="glass-card p-5 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 border border-amber-500/30">
+        <div class="flex items-center gap-4 text-center md:text-left">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-b from-amber-500 to-amber-700 flex items-center justify-center text-royal-950 text-3xl font-black shadow-lg shadow-amber-500/20 shrink-0">
+            <i class="fa-solid fa-user-secret"></i>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold uppercase tracking-wider mb-1">
+              <span>Rei Misterioso Sorteado</span>
+            </div>
+            <h2 class="text-xl md:text-2xl font-serif font-bold text-slate-100">Qual Rei Governa esta Estrutura?</h2>
+            <p class="text-xs sm:text-sm text-slate-300">Revele as pistas abaixo uma a uma. Quanto menos pistas você usar, mais Coroas de Ouro ganhará!</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="text-right">
+            <span class="block text-xs text-slate-400 uppercase font-semibold">Prêmio Máximo</span>
+            <span id="potential-reward" class="text-2xl font-black text-amber-400 font-serif">+50 👑</span>
+          </div>
+          <button onclick="revealNextClue()" id="btn-reveal-clue" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-royal-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-amber-500/20 transition-all">
+            <i class="fa-solid fa-lightbulb text-royal-950"></i>
+            <span>Revelar Próxima Pista</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progressive Clues List -->
+      <div class="grid grid-cols-1 gap-3">
+        
+        <!-- Pista 1 -->
+        <div id="clue-card-0" class="glass-card p-4 rounded-xl border border-amber-500/30 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-atom"></i> Pista 1: Grupo Funcional / Fórmula Geral
+            </span>
+            <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">Gratuita</span>
+          </div>
+          <div id="clue-content-0" class="text-sm md:text-base font-medium text-slate-200">
+            Carregando pista...
+          </div>
+        </div>
+
+        <!-- Pista 2 -->
+        <div id="clue-card-1" class="glass-card p-4 rounded-xl border border-slate-700 opacity-60 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-signature"></i> Pista 2: Sufixo IUPAC & Nomenclatura
+            </span>
+            <span id="clue-status-1" class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-semibold">Bloqueada (-10 👑)</span>
+          </div>
+          <div id="clue-content-1" class="text-sm md:text-base font-medium text-slate-400 italic">
+            Clique no botão acima para desbloquear esta pista...
+          </div>
+        </div>
+
+        <!-- Pista 3 -->
+        <div id="clue-card-2" class="glass-card p-4 rounded-xl border border-slate-700 opacity-60 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-magnet"></i> Pista 3: Forças Intermoleculares & Polaridade
+            </span>
+            <span id="clue-status-2" class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-semibold">Bloqueada (-10 👑)</span>
+          </div>
+          <div id="clue-content-2" class="text-sm md:text-base font-medium text-slate-400 italic">
+            Clique no botão acima para desbloquear esta pista...
+          </div>
+        </div>
+
+        <!-- Pista 4 -->
+        <div id="clue-card-3" class="glass-card p-4 rounded-xl border border-slate-700 opacity-60 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-vial"></i> Pista 4: Propriedades Físico-Químicas & Reatividade
+            </span>
+            <span id="clue-status-3" class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-semibold">Bloqueada (-10 👑)</span>
+          </div>
+          <div id="clue-content-3" class="text-sm md:text-base font-medium text-slate-400 italic">
+            Clique no botão acima para desbloquear esta pista...
+          </div>
+        </div>
+
+        <!-- Pista 5 -->
+        <div id="clue-card-4" class="glass-card p-4 rounded-xl border border-slate-700 opacity-60 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-apple-whole"></i> Pista 5: Exemplo Real / Aplicação Prática
+            </span>
+            <span id="clue-status-4" class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-semibold">Bloqueada (-10 👑)</span>
+          </div>
+          <div id="clue-content-4" class="text-sm md:text-base font-medium text-slate-400 italic">
+            Clique no botão acima para desbloquear esta pista...
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Guess Selection Area -->
+      <div class="glass-card p-5 rounded-2xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif font-bold text-lg text-amber-300">Faça o seu Palpite Soberano</h3>
+            <p class="text-xs text-slate-400">Selecione uma das 20 funções orgânicas do Reino abaixo:</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400 font-medium">Filtrar:</span>
+            <select id="guess-family-filter" onchange="filterGuessGrid()" class="bg-royal-900 border border-amber-500/30 rounded-lg text-xs p-2 text-slate-200 focus:outline-none focus:border-amber-400">
+              <option value="all">Todas as Famílias (20)</option>
+              <option value="hidrocarbonetos">Hidrocarbonetos</option>
+              <option value="oxigenadas">Oxigenadas</option>
+              <option value="nitrogenadas">Nitrogenadas</option>
+              <option value="halogenadas_sulfuradas">Halogenadas & Sulfuradas</option>
+              <option value="organometalicas">Organometálicas</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 20 Selection Grid Buttons -->
+        <div id="guess-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: DUELO DOS REINOS (QUIZ COM TIMER)   -->
+    <!-- ========================================== -->
+    <section id="tab-duelo" class="hidden space-y-6">
+      
+      <!-- Quiz Header & Timer -->
+      <div class="glass-card p-6 rounded-2xl space-y-4 text-center relative overflow-hidden">
+        
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Pergunta</span>
+            <span id="quiz-question-num" class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 font-bold text-xs">1 / 10</span>
+          </div>
+
+          <div class="flex items-center gap-2 text-amber-400 font-mono font-bold text-lg">
+            <i class="fa-solid fa-stopwatch animate-pulse"></i>
+            <span id="quiz-timer">15s</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Pontos</span>
+            <span id="quiz-score-display" class="text-emerald-400 font-bold text-sm">0</span>
+          </div>
+        </div>
+
+        <!-- Timer Progress Bar -->
+        <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+          <div id="quiz-timer-bar" class="bg-gradient-to-r from-amber-500 to-yellow-300 h-2.5 rounded-full transition-all duration-100" style="width: 100%;"></div>
+        </div>
+
+        <!-- Question Text & Render -->
+        <div class="py-4 space-y-3">
+          <h3 id="quiz-question-text" class="text-lg md:text-xl font-serif font-bold text-slate-100 max-w-2xl mx-auto">
+            Carregando pergunta...
+          </h3>
+          <div id="quiz-svg-container" class="flex justify-center my-3">
+            <!-- Dynamic SVG formula structure rendering -->
+          </div>
+        </div>
+
+        <!-- 4 Multiple Choice Options -->
+        <div id="quiz-options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl mx-auto pt-2">
+          <!-- Dynamic Buttons -->
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: SALÃO DOS REIS (COMPÊNDIO INTERATIVO)-->
+    <!-- ========================================== -->
+    <section id="tab-compendio" class="hidden space-y-6">
+      
+      <!-- Compendium Header & Filters -->
+      <div class="glass-card p-5 rounded-2xl space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl md:text-2xl font-serif font-bold text-amber-300 flex items-center gap-2">
+              <i class="fa-solid fa-book-open-reader"></i> Salão dos Reis: Compêndio Orgânico
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300">Explore o compêndio completo com as 20 Funções Orgânicas, suas estruturas, propriedades e sufixos.</p>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="relative w-full md:w-72">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="compendium-search" oninput="renderCompendium()" placeholder="Buscar por função, sufixo, exemplo..." class="w-full bg-royal-950/80 border border-amber-500/30 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-400">
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+          <button onclick="setCompendiumCategory('all')" id="cat-btn-all" class="comp-cat-btn px-3 py-1.5 rounded-lg bg-amber-500 text-royal-950 font-bold">Todas (20)</button>
+          <button onclick="setCompendiumCategory('hidrocarbonetos')" id="cat-btn-hidrocarbonetos" class="comp-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-semibold hover:bg-slate-700">Hidrocarbonetos</button>
+          <button onclick="setCompendiumCategory('oxigenadas')" id="cat-btn-oxigenadas" class="comp-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-semibold hover:bg-slate-700">Oxigenadas (9)</button>
+          <button onclick="setCompendiumCategory('nitrogenadas')" id="cat-btn-nitrogenadas" class="comp-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-semibold hover:bg-slate-700">Nitrogenadas (5)</button>
+          <button onclick="setCompendiumCategory('halogenadas_sulfuradas')" id="cat-btn-halogenadas_sulfuradas" class="comp-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-semibold hover:bg-slate-700">Halogenadas & Sulfuradas (4)</button>
+          <button onclick="setCompendiumCategory('organometalicas')" id="cat-btn-organometalicas" class="comp-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-semibold hover:bg-slate-700">Organometálicas (1)</button>
+        </div>
+      </div>
+
+      <!-- Compendium Grid -->
+      <div id="compendium-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Dynamically rendered -->
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: SALA DE AULA & CARTAS IMPRESSÃO     -->
+    <!-- ========================================== -->
+    <section id="tab-sala-aula" class="hidden space-y-6">
+      
+      <!-- Instructions & Classroom Game Rules -->
+      <div class="glass-card p-6 rounded-2xl space-y-4 border border-amber-500/30">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <h2 class="text-xl md:text-2xl font-serif font-bold text-amber-300 flex items-center gap-2">
+              <i class="fa-solid fa-chalkboard-user"></i> Guia da Sala de Aula & Cartas Imprimíveis
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300">Imprima este baralho pedagógico e utilize em atividades dinâmicas em grupo.</p>
+          </div>
+          <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-royal-950 font-black text-sm flex items-center gap-2 shadow-lg shadow-amber-500/20 transition-all shrink-0">
+            <i class="fa-solid fa-print"></i> Imprimir Baralho Completo
+          </button>
+        </div>
+
+        <!-- 3 Offline Classroom Games -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          
+          <div class="bg-royal-900/80 p-4 rounded-xl border border-amber-500/20 space-y-2">
+            <div class="flex items-center gap-2 text-amber-400 font-serif font-bold text-sm">
+              <span class="w-6 h-6 rounded-full bg-amber-500/20 flex items-center justify-center text-xs">1</span>
+              <span>Rei de Testa (Quem Sou Eu?)</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Cada aluno prende uma carta na testa (sem olhar). Ao circular pela sala, faz perguntas de "Sim" ou "Não" para os colegas (ex: <em>"Minha função tem carboxila?"</em>, <em>"Sou polar?"</em>) até adivinhar seu Rei!
+            </p>
+          </div>
+
+          <div class="bg-royal-900/80 p-4 rounded-xl border border-amber-500/20 space-y-2">
+            <div class="flex items-center gap-2 text-amber-400 font-serif font-bold text-sm">
+              <span class="w-6 h-6 rounded-full bg-amber-500/20 flex items-center justify-center text-xs">2</span>
+              <span>Duelo das Pistas em Grupo</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              O professor (ou líder) lê as pistas de 1 a 5 em voz alta para duas equipes. A equipe que bater no sininho e acertar a função orgânica com menos pistas reveladas ganha os pontos da rodada!
+            </p>
+          </div>
+
+          <div class="bg-royal-900/80 p-4 rounded-xl border border-amber-500/20 space-y-2">
+            <div class="flex items-center gap-2 text-amber-400 font-serif font-bold text-sm">
+              <span class="w-6 h-6 rounded-full bg-amber-500/20 flex items-center justify-center text-xs">3</span>
+              <span>Super Trunfo dos Reinos</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Divida as cartas entre os jogadores. Em cada turno, o jogador escolhe um atributo (ex: <em>Polaridade</em>, <em>Número de Oxigênios</em> ou <em>Força Intermolecular</em>). A carta com o valor mais alto vence a rodada!
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Preview Printable Cards Display -->
+      <div class="space-y-3">
+        <h3 class="font-serif font-bold text-lg text-slate-200">Pré-visualização do Baralho de Cartas (20 Reinos Orgânicos)</h3>
+        <div id="classroom-cards-preview" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- PRINT-ONLY SECTION (ALWAYS IN DOM FOR PRINT)-->
+  <!-- ========================================== -->
+  <div class="print-only p-4">
+    <div class="text-center mb-6">
+      <h1 style="font-size: 24pt; font-weight: bold; font-family: 'Cinzel', serif; margin-bottom: 4px;">QUE REI SOU EU? - EDIÇÃO QUÍMICA ORGÂNICA</h1>
+      <p style="font-size: 11pt; color: #333;">Baralho Pedagógico das 20 Funções Orgânicas | Atividade para Sala de Aula</p>
+    </div>
+    <div id="print-cards-grid" class="printable-grid">
+      <!-- Printable Cards Generated via JS -->
+    </div>
+  </div>
+
+  <!-- MODAL: DETALHES COMPLETO DA FUNÇÃO (COMPÊNDIO) -->
+  <div id="function-modal" class="fixed inset-0 z-50 bg-royal-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden no-print">
+    <div class="glass-card max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-6 border border-amber-500/40 space-y-5 relative">
+      <button onclick="closeFunctionModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3">
+        <div id="modal-badge-cat" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
+          Oxigenadas
+        </div>
+        <span id="modal-suffix" class="font-mono text-xs text-amber-400 bg-royal-900 px-2 py-0.5 rounded border border-amber-500/20">Sufixo: -ol</span>
+      </div>
+
+      <h2 id="modal-title" class="font-serif font-black text-2xl md:text-3xl gold-gradient-text">Álcoois</h2>
+
+      <!-- SVG Structure -->
+      <div id="modal-svg" class="bg-royal-950/90 p-4 rounded-xl border border-amber-500/20 flex justify-center">
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="bg-royal-900/60 p-3 rounded-xl border border-slate-800">
+          <span class="block text-amber-400 font-bold uppercase text-[10px] mb-1">Grupo Funcional & Notação</span>
+          <p id="modal-group" class="font-semibold text-slate-200">-OH (Hidroxila em C sp³)</p>
+        </div>
+        <div class="bg-royal-900/60 p-3 rounded-xl border border-slate-800">
+          <span class="block text-amber-400 font-bold uppercase text-[10px] mb-1">Fórmula Geral</span>
+          <p id="modal-formula" class="font-mono font-semibold text-slate-200">R-OH</p>
+        </div>
+        <div class="bg-royal-900/60 p-3 rounded-xl border border-slate-800">
+          <span class="block text-amber-400 font-bold uppercase text-[10px] mb-1">Força Intermolecular</span>
+          <p id="modal-intermolecular" class="font-semibold text-slate-200">Ligação de Hidrogênio</p>
+        </div>
+        <div class="bg-royal-900/60 p-3 rounded-xl border border-slate-800">
+          <span class="block text-amber-400 font-bold uppercase text-[10px] mb-1">Polaridade Dominante</span>
+          <p id="modal-polarity" class="font-semibold text-slate-200">Polar</p>
+        </div>
+      </div>
+
+      <div class="bg-royal-900/60 p-4 rounded-xl border border-slate-800 space-y-2">
+        <span class="block text-amber-400 font-bold uppercase text-xs">Propriedades Físico-Químicas & Reatividade</span>
+        <p id="modal-properties" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+      </div>
+
+      <div class="bg-royal-900/60 p-4 rounded-xl border border-slate-800 space-y-2">
+        <span class="block text-amber-400 font-bold uppercase text-xs">Exemplos no Dia a Dia & Aplicações</span>
+        <p id="modal-examples" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+      </div>
+
+      <div class="pt-2">
+        <button onclick="closeFunctionModal()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-royal-950 font-bold text-sm">
+          Fechar Detalhes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CELEBRAÇÃO DE VITÓRIA NO MODO A DIVINHAÇÃO -->
+  <div id="win-modal" class="fixed inset-0 z-50 bg-royal-950/85 backdrop-blur-md flex items-center justify-center p-4 hidden no-print">
+    <div class="glass-card max-w-md w-full rounded-2xl p-6 text-center border border-amber-500/50 space-y-5">
+      <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-royal-950 text-4xl font-black mx-auto shadow-xl shadow-amber-500/30 crown-glow">
+        <i class="fa-solid fa-crown"></i>
+      </div>
+      <div>
+        <h3 class="font-serif font-black text-2xl text-amber-300">Rei Identificado com Sucesso!</h3>
+        <p class="text-sm text-slate-300 mt-1">Sua sabedoria alquímica dominou o reino da Química Orgânica.</p>
+      </div>
+
+      <div class="bg-royal-900/80 p-4 rounded-xl border border-amber-500/30 space-y-2">
+        <div class="text-xs text-slate-400 uppercase font-semibold">Função Orgânica Revelada</div>
+        <div id="win-king-name" class="text-xl font-serif font-bold text-yellow-400">Álcoois</div>
+        <div id="win-points-earned" class="text-2xl font-black text-emerald-400 font-serif">+50 👑 Coroas</div>
+      </div>
+
+      <button onclick="startNewGuessRound()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-royal-950 font-black text-base shadow-lg shadow-amber-500/30">
+        Próximo Rei Misterioso 👑
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="no-print border-t border-slate-800 bg-royal-950 py-4 px-4 text-center text-xs text-slate-500 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>Que Rei Sou Eu? - Edição Química Orgânica &copy; Jogo Educativo Interativo</p>
+      <p class="text-amber-400/80">Abrangendo as 20 Funções Orgânicas da Química do Ensino Médio & Superior</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    /* ========================================== */
+    /* 1. COMPREHENSIVE 20 ORGANIC FUNCTIONS DATA */
+    /* ========================================== */
+    const ORGANIC_FUNCTIONS = [
+      {
+        id: 1,
+        name: "Hidrocarbonetos",
+        category: "hidrocarbonetos",
+        categoryLabel: "Hidrocarboneto",
+        formula: "R-H (Apenas C e H)",
+        group: "-C-C-, -C=C-, -C≡C-, Anel Aromático",
+        suffix: "-ano, -eno, -ino, -benzeno",
+        intermolecular: "Dipolo induzido - Dipolo induzido (Van der Waals)",
+        polarity: "Apolar",
+        properties: "Insolúveis em água, apolares, elevado poder calorífico, densidade inferior à da água. Formam combustíveis fósseis e plásticos.",
+        example: "Gasolina (isooctano), Gás de Cozinha (propano/butano), Polietileno, Naftaleno.",
+        clues: [
+          "Composto constituído exclusivamente por átomos de Carbono (C) e Hidrogênio (H).",
+          "Nomenclatura oficial IUPAC utiliza sufixos como -ano, -eno, -ino ou a terminação -benzeno.",
+          "Interação intermolecular exclusivamente do tipo Dipolo Induzido, tornando a molécula totalmente apolar.",
+          "Insolúvel em água, de densidade menor que a da água e altamente combustível.",
+          "Presente na gasolina, gás de cozinha (GLP), vela de parafina e plásticos tipo polietileno."
+        ],
+        svgType: "hydrocarbon"
+      },
+      {
+        id: 2,
+        name: "Álcoois",
+        category: "oxigenadas",
+        categoryLabel: "Função Oxigenada",
+        formula: "R-OH",
+        group: "-OH (Hidroxila em C sp³)",
+        suffix: "-ol",
+        intermolecular: "Ligação de Hidrogênio",
+        polarity: "Polar",
+        properties: "Pontos de ebulição elevados devido às pontes de hidrogênio; miscíveis em água para cadeias curtas.",
+        example: "Etanol (combustível e bebidas), Isopropanol (antisséptico), Mentol, Glicerol.",
+        clues: [
+          "Possui o grupo funcional hidroxila (-OH) ligado a um carbono saturado (sp³).",
+          "Nomenclatura oficial IUPAC utiliza o sufixo '-ol' (ex: Etanol, Propan-2-ol).",
+          "Realiza fortes Ligações de Hidrogênio intermoleculares e possui caráter polar.",
+          "Apresenta ponto de ebulição muito mais elevado que o alcano de massa molar similar.",
+          "Encontrado em bebidas alcoólicas, etanol combustível e álcool 70% antisséptico."
+        ],
+        svgType: "alcohol"
+      },
+      {
+        id: 3,
+        name: "Fenóis",
+        category: "oxigenadas",
+        categoryLabel: "Função Oxigenada",
+        formula: "Ar-OH",
+        group: "-OH ligado diretamente ao Anel Aromático",
+        suffix: "-fenol / -hidroxibenzeno",
+        intermolecular: "Ligação de Hidrogênio",
+        polarity: "Polar (Ácido Fraco)",
+        properties: "Caráter ácido fraco (superior aos álcoois); sólidos ou líquidos viscosos; ação bactericida potente.",
+        example: "Fenol (Ácido Fênico / Lisofórmio), Eugenol (óleo de cravo), Paracetamol, Timol.",
+        clues: [
+          "Grupo hidroxila (-OH) ligado diretamente a um carbono de um anel aromático.",
+          "Nomeado com a palavra 'fenol' ou o prefixo 'hidroxi-' acompanhado do aromático.",
+          "Forma Ligações de Hidrogênio e possui caráter levemente ácido em solução aquosa.",
+          "Apresenta ação antisséptica e desinfetante potente; mais ácido que os álcoois.",
+          "Presente no óleo essencial de cravo-da-índia (eugenol) e na estrutura do Paracetamol."
+        ],
+        svgType: "phenol"
+      },
+      {
+        id: 4,
+        name: "Enóis",
+        category: "oxigenadas",
+        categoryLabel: "Função Oxigenada",
+        formula: "C=C-OH",
+        group: "-OH em carbono com dupla (C=C)",
+        suffix: "-enol",
+        intermolecular: "Ligação de Hidrogênio",
+        polarity: "Polar",
+        properties: "Compostos instáveis em solução aquosa; entram em equilíbrio tautomérico com aldeídos ou cetonas.",
+        example: "Etenol (instável, converte-se em etanal), Fosfoenolpiruvato (bioquímica).",
+        clues: [
+          "Grupo hidroxila (-OH) ligado diretamente a um carbono insaturado com dupla ligação (C=C).",
+          "Terminação de nome IUPAC em '-enol' (ex: Etenol, Prop-1-en-2-ol).",
+          "Realiza Ligações de Hidrogênio, porém é uma estrutura quimicamente instável.",
+          "Sofre tautomeria (equilíbrio dinâmico aldo-enólico ou ceto-enólico) espontaneamente.",
+          "Aparece como intermediário instável em reações metabólicas como a glicólise."
+        ],
+        svgType: "enol"
+      },
+      {
+        id: 5,
+        name: "Éteres",
+        category: "oxigenadas",
+        categoryLabel: "Função Oxigenada",
+        formula: "R-O-R'",
+        group: "-O- (Heteroátomo de Oxigênio)",
+        suffix: "-óxi + alcano / Éter ...ílico",
+        intermolecular: "Dipolo permanente - Dipolo permanente",
+        polarity: "Moderadamente Polar",
+        properties: "Ponto de ebulição menor que o dos álcoois isômeros; voláteis, inflamáveis e pouco solúveis em água.",
+        example: "Éter etílico (etóxi-etano, antigo anestésico), Anetol (essência de anis).",
+        clues: [
+          "Possui um átomo de oxigênio atuando como heteroátomo situado entre dois radicais carbônicos.",
+          "Nomeado no padrão IUPAC como 'oxialcano' (ex: Etóxietano) ou Éter [radicais]ílico.",
+          "Interage por Dipolo Permanente; não forma ligação de hidrogênio entre suas próprias moléculas.",
+          "Muito volátil, inflamável e com ponto de ebulição bem mais baixo que o álcool isômero.",
+          "Historicamente utilizado como anestésico hospitalar e como solvente de extração."
+        ],
+        svgType: "ether"
+      },
+      {
+        id: 6,
+        name: "Aldeídos",
+        category: "oxigenadas",
+        categoryLabel: "Função Oxigenada",
+        formula: "R-CHO",
+        group: "-CHO (Carbonila na extremidade)",
+        suffix: "-al",
+        intermolecular: "Dipolo permanente - Dipolo permanente",
+        polarity: "Polar",
+        properties: "Sofrem fácil oxidação a ácidos carboxílicos; reagem com reagente de Tollens (espelho de prata) e Fehling.",
+        example: "Formaldeído (Formol), Acetaldeído (Etanal), Vanilina (aroma de baunilha), Cinaldeído.",
+        clues: [
+          "Possui grupo carbonila (C=O) localizado obrigatoriamente na extremidade da cadeia carbônica.",
+          "Nomenclatura oficial IUPAC recebe o sufixo '-al' (ex: Metanal, Etanal).",
+          "Força intermolecular do tipo Dipolo Permanente devido ao grupo polar C=O.",
+          "Facilmente oxidado a ácido carboxílico; dá reação positiva do espelho de prata de Tollens.",
+          "Usado na conservação de tecidos (formol 37%) e no aroma natural de baunilha (vanilina)."
+        ],
+        svgType: "aldehyde"
+      },
+      {
+        id: 7,
+        name: "Cetonas",
+        category: "oxigenadas",
+        categoryLabel: "Função Oxigenada",
+        formula: "R-CO-R'",
+        group: "-CO- (Carbonila secundária entre C)",
+        suffix: "-ona",
+        intermolecular: "Dipolo permanente - Dipolo permanente",
+        polarity: "Polar",
+        properties: "Excelentes solventes para compostos polares e apolares; resistentes à oxidação branda.",
+        example: "Acetona (Propanona), Cânfora, Carvona (aroma de hortelã), Cortisona.",
+        clues: [
+          "Grupo carbonila (C=O) localizado entre dois átomos de carbono da cadeia.",
+          "Nomenclatura oficial IUPAC recebe a terminação '-ona' (ex: Propanona, Butan-2-ona).",
+          "Força intermolecular por Dipolo Permanente - Dipolo Permanente.",
+          "Resistente à oxidação branda (não reage com Tollens); excelente solvente orgânico.",
+          "A propanona é popularmente conhecida como acetona e usada para remover esmaltes."
+        ],
+        svgType: "ketone"
+      },
+      {
+        id: 8,
+        name: "Ácidos Carboxílicos",
+        category: "oxigenadas",
+        categoryLabel: "Função Oxigenada",
+        formula: "R-COOH",
+        group: "-COOH (Carboxila)",
+        suffix: "Ácido ...óico",
+        intermolecular: "Ligação de Hidrogênio forte (Dímeros)",
+        polarity: "Muito Polar",
+        properties: "Solução aquosa ácida (pH < 7); reagem com bases formando sais orgânicos e água; formam dímeros.",
+        example: "Ácido acético (vinagre), Ácido cítrico, Ácido fórmico (picada de formiga), Ácido lático.",
+        clues: [
+          "Possui o grupo funcional Carboxila (-COOH), união de uma carbonila e uma hidroxila no mesmo C.",
+          "Nomeado na IUPAC iniciando com a palavra 'Ácido' e finalizando com o sufixo '-óico'.",
+          "Forma pontes de hidrogênio duplas (dímeros), resultando em altíssimos pontos de ebulição.",
+          "Apresenta caráter ácido nítido em solução aquosa e reage com carbonatos liberando CO₂.",
+          "O representante de 2 carbonos é a substância ativa do vinagre (Ácido etanóico/acético)."
+        ],
+        svgType: "carboxylic_acid"
+      },
+      {
+        id: 9,
+        name: "Ésteres",
+        category: "oxigenadas",
+        categoryLabel: "Função Oxigenada",
+        formula: "R-COO-R'",
+        group: "-COO- (Carboalcóxi)",
+        suffix: "-oato de -ila",
+        intermolecular: "Dipolo permanente - Dipolo permanente",
+        polarity: "Polar",
+        properties: "Produzidos por esterificação (Ácido + Álcool); possuem aromas agradáveis de frutas; formam óleos e gorduras.",
+        example: "Acetato de isoamila (aroma de banana), Butanoato de etila (abacaxi), Triglicerídeos, Biodiesel.",
+        clues: [
+          "Obtido tipicamente pela reação de esterificação entre um ácido carboxílico e um álcool.",
+          "Nomeado com o sufixo '-oato' para a parte do ácido e '-ila' para o radical do álcool.",
+          "Força intermolecular por Dipolo Permanente; pontos de ebulição inferiores aos ácidos.",
+          "Muitos possuem odores agradáveis e frutados, sendo usados como essências sintéticas.",
+          "Constroem os óleos, gorduras (triglicerídeos), biodiesel e a essência sintética de banana."
+        ],
+        svgType: "ester"
+      },
+      {
+        id: 10,
+        name: "Anidridos de Ácido",
+        category: "oxigenadas",
+        categoryLabel: "Função Oxigenada",
+        formula: "R-CO-O-CO-R'",
+        group: "-CO-O-CO- (Anidrido)",
+        suffix: "Anidrido ...óico",
+        intermolecular: "Dipolo permanente - Dipolo permanente",
+        polarity: "Polar e Reativo",
+        properties: "Derivados da desidratação intermolecular de duas moléculas de ácido carboxílico; muito reativos.",
+        example: "Anidrido acético (produção de Aspirina / Ácido Acetilsalicílico e Acetato de Celulose).",
+        clues: [
+          "Formado pela desidratação (perda de água) entre duas moléculas de ácido carboxílico.",
+          "Nomenclatura iniciada com a palavra 'Anidrido' seguida dos nomes dos ácidos de origem.",
+          "Dipolo Permanente; reage rapidamente com água reconstituindo os ácidos carboxílicos.",
+          "Agente de acilação potente na indústria química e farmacêutica.",
+          "Essencial na síntese industrial do medicamento Aspirina (Ácido Acetilsalicílico)."
+        ],
+        svgType: "anhydride"
+      },
+      {
+        id: 11,
+        name: "Haletos de Acila",
+        category: "halogenadas_sulfuradas",
+        categoryLabel: "Halogenada / Reativa",
+        formula: "R-CO-X (X = F, Cl, Br, I)",
+        group: "-COX (Carbonila + Halogênio)",
+        suffix: "Haleto de -oíla",
+        intermolecular: "Dipolo permanente elevado",
+        polarity: "Polar e Extremamente Reativo",
+        properties: "Extremamente reativos; hydrolysam-se violentamente na presença de umidade liberando vapores de HX.",
+        example: "Cloreto de etanoíla (Cloreto de acetila), Cloreto de benzila.",
+        clues: [
+          "Substituição do grupo -OH de um ácido carboxílico por um átomo de halogênio (F, Cl, Br, I).",
+          "Nomenclatura no formato 'Haleto de [nome do radical]oíla' (ex: Cloreto de etanoíla).",
+          "Forte dipolo permanente; é o derivado de ácido carboxílico de MAIOR reatividade.",
+          "Reage de forma violenta com a água, liberando gás halídrico (ex: HCl) e fumegando no ar.",
+          "Reagente indispensável nas reações de Acilação de Friedel-Crafts na síntese orgânica."
+        ],
+        svgType: "acyl_halide"
+      },
+      {
+        id: 12,
+        name: "Haletos Orgânicos",
+        category: "halogenadas_sulfuradas",
+        categoryLabel: "Função Halogenada",
+        formula: "R-X (X = F, Cl, Br, I)",
+        group: "-X (Halogênio ligado a C)",
+        suffix: "Haleto de ... / Prefixos fluoro-, cloro-, bromo-, iodo-",
+        intermolecular: "Dipolo permanente - Dipolo permanente",
+        polarity: "Polar",
+        properties: "Densidade superior à da água para derivados polihalogendos; insolúveis em água; usados como solventes.",
+        example: "Clorofórmio (CHCl₃), Teflon (PTFE), Freon (CFCs), Sucralose, PVC (Poli-cloreto de vinila).",
+        clues: [
+          "Composto derivado de hidrocarboneto onde um ou mais hidrogênios foram trocados por halogênios.",
+          "Nomeado usando prefixos de halogênio (ex: Clorobenzeno) ou 'Haleto de [radical]'.",
+          "Dipolo Permanente; compostos polihalogenados são notavelmente densos.",
+          "Insolúvel em água, inflamabilidade reduzida à medida que aumenta o número de halogênios.",
+          "Presente no plástico PVC, no revestimento antiaderente Teflon e no anestésico clorofórmio."
+        ],
+        svgType: "haloalkane"
+      },
+      {
+        id: 13,
+        name: "Aminas",
+        category: "nitrogenadas",
+        categoryLabel: "Função Nitrogenada",
+        formula: "R-NH₂, R₂NH, R₃N",
+        group: "-NH₂, -NH-, -N= (Amino)",
+        suffix: "-amina",
+        intermolecular: "Ligação de Hidrogênio (1ª e 2ª) / Dipolo-dipolo (3ª)",
+        polarity: "Polar (Básica)",
+        properties: "Caráter básico orgânico acentuado; cheiro forte e característico (peixe podre); formam sais de amônio.",
+        example: "Metilamina, Cadaverina, Putrescina, Adrenalina, Cafeína, Nicotina, Anilina.",
+        clues: [
+          "Derivadas teóricas da amônia (NH₃) pela substituição de hidrogênios por radicais orgânicos.",
+          "Terminação de nomenclatura oficial com o sufixo '-amina' (ex: Metanamina, Fenilamina).",
+          "Possui caráter BÁSICO segundo a teoria de Lewis e Bronsted-Lowry graças ao par eletrônico livre no N.",
+          "Apresenta odor forte e desagradável característico de peixe ou matéria orgânica em decomposição.",
+          "Estrutura fundamental de neurotransmissores como a Adrenalina e alcaloides como a Cafeína."
+        ],
+        svgType: "amine"
+      },
+      {
+        id: 14,
+        name: "Amidas",
+        category: "nitrogenadas",
+        categoryLabel: "Função Nitrogenada",
+        formula: "R-CONH₂",
+        group: "-CONH₂ (Carbonila ligada a N)",
+        suffix: "-amida",
+        intermolecular: "Ligação de Hidrogênio muito forte",
+        polarity: "Muito Polar",
+        properties: "Pontos de fusão/ebulição muito elevados; formam as ligações peptídicas que unem os aminoácidos nas proteínas.",
+        example: "Ureia, Nylon (poliamida), Paracetamol, Proteínas, Barbitúricos.",
+        clues: [
+          "Carbonila (C=O) ligada diretamente a um átomo de nitrogênio (-NH₂, -NHR ou -NR₂).",
+          "Nomenclatura oficial IUPAC recebe o sufixo '-amida' (ex: Metanamida, Etanamida).",
+          "Forma redes tridimensionais intensas de Ligações de Hidrogênio entre suas moléculas.",
+          "Praticamente neutra em solução aquosa por deslocalização da carga do nitrogênio na carbonila.",
+          "Forma a ligação peptídica essencial das Proteínas e o fertilizante sintético Ureia."
+        ],
+        svgType: "amide"
+      },
+      {
+        id: 15,
+        name: "Nitrilas",
+        category: "nitrogenadas",
+        categoryLabel: "Função Nitrogenada",
+        formula: "R-C≡N",
+        group: "-C≡N (Ciano)",
+        suffix: "-nitrila / Cianeto de ...",
+        intermolecular: "Dipolo permanente forte",
+        polarity: "Polar",
+        properties: "Alta polaridade e constante dielétrica; nitrilas pequenas são altamente tóxicas ao metabolizarem cianeto.",
+        example: "Acetonitrila (solvente HPLC), Acrilonitrila (fibras têxteis de acrílico).",
+        clues: [
+          "Contém o grupo ciano, caracterizado por uma ligação tripla entre um carbono e um nitrogênio (C≡N).",
+          "Nomenclatura IUPAC oficial acresce o sufixo '-nitrila' ao nome do alcano correspondente.",
+          "Apresenta forte Dipolo Permanente devido ao alto momento dipolar do grupo C≡N.",
+          "Nitrilas de baixa massa molar são líquidos incolores de expressiva toxicidade em animais.",
+          "A acetonitrila é um dos solventes mais utilizados na técnica de cromatografia HPLC."
+        ],
+        svgType: "nitrile"
+      },
+      {
+        id: 16,
+        name: "Isonitrilas",
+        category: "nitrogenadas",
+        categoryLabel: "Função Nitrogenada",
+        formula: "R-N≡C",
+        group: "-N≡C (Isocianeto)",
+        suffix: "Isonitrila de ... / Carbilamina",
+        intermolecular: "Dipolo permanente",
+        polarity: "Polar",
+        properties: "Odor extremamente desagradável e repugnante (detectável em vestígios); intermediários em síntese orgânica.",
+        example: "Isocianeto de metila (intermediário industrial para agrotóxicos carbamatos).",
+        clues: [
+          "O radical orgânico está ligado diretamente ao átomo de Nitrogênio do grupo -N≡C.",
+          "Nomeado como 'Isonitrila de [radical]' ou pelo nome da carbilamina.",
+          "Molécula polar com momento dipolar apreciável e par de elétrons no carbono terminal.",
+          "Famosa por possuir um dos odores mais nauseantes e insuportáveis de toda a química.",
+          "Usado em reações multicomponentes de Passerini e Ugi na síntese farmacêutica."
+        ],
+        svgType: "isonitrile"
+      },
+      {
+        id: 17,
+        name: "Nitrocompostos",
+        category: "nitrogenadas",
+        categoryLabel: "Função Nitrogenada",
+        formula: "R-NO₂",
+        group: "-NO₂ (Grupo Nitro)",
+        suffix: "Nitro- (prefixo)",
+        intermolecular: "Dipolo permanente elevado",
+        polarity: "Muito Polar",
+        properties: "Compostos com alto teor de oxigênio e nitrogênio; frequentemente utilizados como explosivos e combustíveis de corrida.",
+        example: "TNT (Trinitrotolueno), Nitrometano (Top Fuel Dragsters), Nitroglicerina.",
+        clues: [
+          "Possui o grupo nitro (-NO₂) ligado a um carbono da cadeia ou anel aromático.",
+          "Nomenclatura oficial utiliza obrigatoriamente o PREFIXO 'nitro-' (ex: Nitrometano, Nitrobenzeno).",
+          "Dipolo permanente muito intenso devido ao arranjo de cargas parciais nos oxigênios.",
+          "Muitos representantes liberam imenso volume de gases (N₂, CO₂) em decomposições ultrarrápidas.",
+          "Representante famoso é o TNT (2,4,6-trinitrotolueno), um poderoso explosivo militar."
+        ],
+        svgType: "nitro"
+      },
+      {
+        id: 18,
+        name: "Tióis",
+        category: "halogenadas_sulfuradas",
+        categoryLabel: "Função Sulfurada",
+        formula: "R-SH",
+        group: "-SH (Sulfidrila / Tiol)",
+        suffix: "-tiol",
+        intermolecular: "Dipolo-dipolo (Interações fracas de H)",
+        polarity: "Moderadamente Polar",
+        properties: "Análogos sulfurados dos álcoois; odor extremamente forte e detectável pelo olfato humano em diluições extremas.",
+        example: "Etanotiol (adicionado ao gás de cozinha GLP), Alicina e Metanotiol (alho/cebola).",
+        clues: [
+          "Análogo ao álcool, substituindo o átomo de oxigênio por um átomo de Enxofre (-SH).",
+          "Nomenclatura oficial IUPAC utiliza a terminação '-tiol' (ex: Etanotiol, Metanotiol).",
+          "Interage por dipolo-dipolo (formando pontes de hidrogênio muito mais fracas que os álcoois).",
+          "Apresenta odor penetrante e marcante, sensível ao olfato humano mesmo em ppb (partes por bilhão).",
+          "Adicionado propositalmente ao gás de cozinha (GLP/GNV) inodoro para alertar sobre vazamentos."
+        ],
+        svgType: "thiol"
+      },
+      {
+        id: 19,
+        name: "Ácidos Sulfônicos",
+        category: "halogenadas_sulfuradas",
+        categoryLabel: "Função Sulfurada",
+        formula: "R-SO₃H",
+        group: "-SO₃H (Grupo Sulfônico)",
+        suffix: "Ácido ...sulfônico",
+        intermolecular: "Ligação de Hidrogênio forte",
+        polarity: "Muito Polar (Superácido Orgânico)",
+        properties: "Ácidos orgânicos extremamente fortes (comparáveis aos ácidos minerais); base da indústria de detergentes.",
+        example: "Ácido dodecilbenzenossulfônico (matéria-prima principal de detergentes líquidos e em pó).",
+        clues: [
+          "Contém o grupo sulfônico (-SO₃H) ligado diretamente a um átomo de carbono.",
+          "Inicia com a palavra 'Ácido' e termina com o sufixo '-sulfônico' (ex: Ácido benzenossulfônico).",
+          "Realiza intensíssimas pontes de hidrogênio e ioniza-se quase 100% em água.",
+          "Apresenta acidez fortíssima, comparável à do ácido sulfúrico (H₂SO₄).",
+          "Sua neutralização gera os sulfonato de sódio, que formam a cabeça polar dos detergentes sintéticos."
+        ],
+        svgType: "sulfonic_acid"
+      },
+      {
+        id: 20,
+        name: "Organometálicos",
+        category: "organometalicas",
+        categoryLabel: "Reativos de Grignard / Organometálico",
+        formula: "R-MgX ou R-Li",
+        group: "-C-Mg-X ou -C-Li (Ligação C-Metal)",
+        suffix: "Haleto de [alquil]magnésio",
+        intermolecular: "Ligação C-Metal altamente polarizada",
+        polarity: "Extremamente Polar / Carbânion Reativo",
+        properties: "Possuem carbono com carga parcial negativa (caráter nucleofílico/básico forte); reagem violentamente com prótons.",
+        example: "Brometo de metilmagnésio (CH₃MgBr), Butillítio (BuLi), Tetraetilo de chumbo.",
+        clues: [
+          "Possui uma ligação covalente polar direta entre um átomo de Carbono e um Metal (como Mg ou Li).",
+          "No caso de Grignard, nomeado como 'Haleto de [alquil]magnésio' (ex: Cloreto de etilmagnésio).",
+          "A ligação C-Metal tem forte caráter iônico, conferindo carga parcial negativa ao carbono (carbânion).",
+          "Reage violentamente com qualquer fonte de prótons (até mesmo água), formando o alcano correspondente.",
+          "Reagente chave na síntese orgânica moderna para a criação de novas ligações Carbono-Carbono."
+        ],
+        svgType: "organometallic"
+      }
+    ];
+
+    /* ========================================== */
+    /* 2. AUDIO SYNTHESIS ENGINE (WEB AUDIO API) */
+    /* ========================================== */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
+        }
+      }
+      playClick() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(500, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(800, this.ctx.currentTime + 0.04);
+        gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.04);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.04);
+      }
+      playClue() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now); // C5
+        osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+        osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(now + 0.3);
+      }
+      playWin() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.09);
+          gain.gain.setValueAtTime(0.15, now + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.09 + 0.25);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.25);
+        });
+      }
+      playError() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.linearRampToValueAtTime(110, now + 0.22);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(now + 0.22);
+      }
+    }
+    const audio = new SoundEngine();
+
+    function toggleSound() {
+      audio.muted = !audio.muted;
+      const icon = document.getElementById('sound-icon');
+      if (audio.muted) {
+        icon.className = 'fa-solid fa-volume-xmark text-slate-500';
+      } else {
+        icon.className = 'fa-solid fa-volume-high text-amber-400';
+        audio.playClick();
+      }
+    }
+
+    /* ========================================== */
+    /* 3. CLEAN SVG FORMULA STRUCTURE RENDERER   */
+    /* ========================================== */
+    function generateStructureSVG(svgType, width = 220, height = 100) {
+      // Color tokens
+      const textC = "#f8fafc"; // White/C
+      const textO = "#38bdf8"; // Cyan/O
+      const textN = "#34d399"; // Green/N
+      const textCl = "#fbbf24"; // Amber/Halogen
+      const textS = "#facc15"; // Yellow/Sulfur
+      const textMg = "#c084fc"; // Purple/Metal
+      const lineC = "#94a3b8";
+
+      let innerContent = "";
+
+      switch(svgType) {
+        case "hydrocarbon": // Butane
+          innerContent = `
+            <text x="30" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="60" y1="50" x2="85" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="90" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₂</text>
+            <line x1="120" y1="50" x2="145" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="150" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+          `;
+          break;
+        case "alcohol": // Ethanol
+          innerContent = `
+            <text x="25" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="55" y1="50" x2="80" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="85" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₂</text>
+            <line x1="115" y1="50" x2="140" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="145" y="55" fill="${textO}" font-size="14" font-weight="bold">OH</text>
+          `;
+          break;
+        case "phenol": // Phenol Ring
+          innerContent = `
+            <polygon points="100,20 130,35 130,65 100,80 70,65 70,35" fill="none" stroke="${lineC}" stroke-width="2"/>
+            <circle cx="100" cy="50" r="16" fill="none" stroke="${lineC}" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <line x1="100" y1="20" x2="100" y2="5" stroke="${lineC}" stroke-width="2"/>
+            <text x="92" y="0" fill="${textO}" font-size="13" font-weight="bold">OH</text>
+          `;
+          break;
+        case "enol": // Etenol
+          innerContent = `
+            <text x="25" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₂</text>
+            <line x1="60" y1="46" x2="90" y2="46" stroke="${lineC}" stroke-width="2"/>
+            <line x1="60" y1="52" x2="90" y2="52" stroke="${lineC}" stroke-width="2"/>
+            <text x="95" y="55" fill="${textC}" font-size="14" font-weight="bold">CH</text>
+            <line x1="120" y1="50" x2="145" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="150" y="55" fill="${textO}" font-size="14" font-weight="bold">OH</text>
+          `;
+          break;
+        case "ether": // Dimethyl ether
+          innerContent = `
+            <text x="30" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="60" y1="50" x2="85" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="90" y="55" fill="${textO}" font-size="16" font-weight="bold">O</text>
+            <line x1="105" y1="50" x2="130" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="135" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+          `;
+          break;
+        case "aldehyde": // Ethanal
+          innerContent = `
+            <text x="25" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="55" y1="50" x2="85" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="90" y="55" fill="${textC}" font-size="14" font-weight="bold">C</text>
+            <line x1="94" y1="38" x2="94" y2="20" stroke="${lineC}" stroke-width="2"/>
+            <line x1="100" y1="38" x2="100" y2="20" stroke="${lineC}" stroke-width="2"/>
+            <text x="92" y="15" fill="${textO}" font-size="14" font-weight="bold">O</text>
+            <line x1="105" y1="50" x2="130" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="135" y="55" fill="${textC}" font-size="14" font-weight="bold">H</text>
+          `;
+          break;
+        case "ketone": // Propanone
+          innerContent = `
+            <text x="25" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="55" y1="50" x2="85" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="90" y="55" fill="${textC}" font-size="14" font-weight="bold">C</text>
+            <line x1="94" y1="38" x2="94" y2="20" stroke="${lineC}" stroke-width="2"/>
+            <line x1="100" y1="38" x2="100" y2="20" stroke="${lineC}" stroke-width="2"/>
+            <text x="92" y="15" fill="${textO}" font-size="14" font-weight="bold">O</text>
+            <line x1="105" y1="50" x2="135" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="140" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+          `;
+          break;
+        case "carboxylic_acid": // Ethanoic Acid
+          innerContent = `
+            <text x="20" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="50" y1="50" x2="80" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="85" y="55" fill="${textC}" font-size="14" font-weight="bold">C</text>
+            <line x1="89" y1="38" x2="89" y2="20" stroke="${lineC}" stroke-width="2"/>
+            <line x1="95" y1="38" x2="95" y2="20" stroke="${lineC}" stroke-width="2"/>
+            <text x="87" y="15" fill="${textO}" font-size="14" font-weight="bold">O</text>
+            <line x1="100" y1="50" x2="125" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="130" y="55" fill="${textO}" font-size="14" font-weight="bold">OH</text>
+          `;
+          break;
+        case "ester": // Methyl Ethanoate
+          innerContent = `
+            <text x="15" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="45" y1="50" x2="70" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="75" y="55" fill="${textC}" font-size="14" font-weight="bold">C</text>
+            <line x1="79" y1="38" x2="79" y2="20" stroke="${lineC}" stroke-width="2"/>
+            <line x1="85" y1="38" x2="85" y2="20" stroke="${lineC}" stroke-width="2"/>
+            <text x="77" y="15" fill="${textO}" font-size="14" font-weight="bold">O</text>
+            <line x1="90" y1="50" x2="115" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="120" y="55" fill="${textO}" font-size="14" font-weight="bold">O</text>
+            <line x1="135" y1="50" x2="160" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="165" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+          `;
+          break;
+        case "anhydride": // Acetic Anhydride
+          innerContent = `
+            <text x="10" y="55" fill="${textC}" font-size="12" font-weight="bold">CH₃</text>
+            <line x1="38" y1="50" x2="58" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="62" y="55" fill="${textC}" font-size="12" font-weight="bold">C(=O)</text>
+            <line x1="95" y1="50" x2="110" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="115" y="55" fill="${textO}" font-size="14" font-weight="bold">O</text>
+            <line x1="130" y1="50" x2="145" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="150" y="55" fill="${textC}" font-size="12" font-weight="bold">C(=O)CH₃</text>
+          `;
+          break;
+        case "acyl_halide": // Acetyl Chloride
+          innerContent = `
+            <text x="25" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="55" y1="50" x2="85" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="90" y="55" fill="${textC}" font-size="14" font-weight="bold">C</text>
+            <line x1="94" y1="38" x2="94" y2="20" stroke="${lineC}" stroke-width="2"/>
+            <line x1="100" y1="38" x2="100" y2="20" stroke="${lineC}" stroke-width="2"/>
+            <text x="92" y="15" fill="${textO}" font-size="14" font-weight="bold">O</text>
+            <line x1="105" y1="50" x2="135" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="140" y="55" fill="${textCl}" font-size="14" font-weight="bold">Cl</text>
+          `;
+          break;
+        case "haloalkane": // Chloroethane
+          innerContent = `
+            <text x="25" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="55" y1="50" x2="85" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="90" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₂</text>
+            <line x1="120" y1="50" x2="145" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="150" y="55" fill="${textCl}" font-size="14" font-weight="bold">Cl</text>
+          `;
+          break;
+        case "amine": // Methylamine
+          innerContent = `
+            <text x="35" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="65" y1="50" x2="95" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="100" y="55" fill="${textN}" font-size="14" font-weight="bold">NH₂</text>
+          `;
+          break;
+        case "amide": // Acetamide
+          innerContent = `
+            <text x="20" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="50" y1="50" x2="80" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="85" y="55" fill="${textC}" font-size="14" font-weight="bold">C</text>
+            <line x1="89" y1="38" x2="89" y2="20" stroke="${lineC}" stroke-width="2"/>
+            <line x1="95" y1="38" x2="95" y2="20" stroke="${lineC}" stroke-width="2"/>
+            <text x="87" y="15" fill="${textO}" font-size="14" font-weight="bold">O</text>
+            <line x1="100" y1="50" x2="125" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="130" y="55" fill="${textN}" font-size="14" font-weight="bold">NH₂</text>
+          `;
+          break;
+        case "nitrile": // Acetonitrile
+          innerContent = `
+            <text x="30" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="60" y1="50" x2="85" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="90" y="55" fill="${textC}" font-size="14" font-weight="bold">C</text>
+            <line x1="105" y1="45" x2="135" y2="45" stroke="${lineC}" stroke-width="1.5"/>
+            <line x1="105" y1="50" x2="135" y2="50" stroke="${lineC}" stroke-width="1.5"/>
+            <line x1="105" y1="55" x2="135" y2="55" stroke="${lineC}" stroke-width="1.5"/>
+            <text x="140" y="55" fill="${textN}" font-size="14" font-weight="bold">N</text>
+          `;
+          break;
+        case "isonitrile": // Methyl Isonitrile
+          innerContent = `
+            <text x="30" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="60" y1="50" x2="85" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="90" y="55" fill="${textN}" font-size="14" font-weight="bold">N</text>
+            <line x1="105" y1="45" x2="135" y2="45" stroke="${lineC}" stroke-width="1.5"/>
+            <line x1="105" y1="50" x2="135" y2="50" stroke="${lineC}" stroke-width="1.5"/>
+            <line x1="105" y1="55" x2="135" y2="55" stroke="${lineC}" stroke-width="1.5"/>
+            <text x="140" y="55" fill="${textC}" font-size="14" font-weight="bold">C</text>
+          `;
+          break;
+        case "nitro": // Nitromethane
+          innerContent = `
+            <text x="35" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="65" y1="50" x2="95" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="100" y="55" fill="${textN}" font-size="14" font-weight="bold">NO₂</text>
+          `;
+          break;
+        case "thiol": // Methanethiol
+          innerContent = `
+            <text x="35" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="65" y1="50" x2="95" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="100" y="55" fill="${textS}" font-size="14" font-weight="bold">SH</text>
+          `;
+          break;
+        case "sulfonic_acid": // Methanesulfonic acid
+          innerContent = `
+            <text x="25" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="55" y1="50" x2="85" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="90" y="55" fill="${textS}" font-size="14" font-weight="bold">SO₃H</text>
+          `;
+          break;
+        case "organometallic": // Methylmagnesium bromide
+          innerContent = `
+            <text x="15" y="55" fill="${textC}" font-size="14" font-weight="bold">CH₃</text>
+            <line x1="45" y1="50" x2="70" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="75" y="55" fill="${textMg}" font-size="14" font-weight="bold">Mg</text>
+            <line x1="100" y1="50" x2="125" y2="50" stroke="${lineC}" stroke-width="2"/>
+            <text x="130" y="55" fill="${textCl}" font-size="14" font-weight="bold">Br</text>
+          `;
+          break;
+        default:
+          innerContent = `<text x="50" y="50" fill="#fff" font-size="12">Estrutura R-X</text>`;
+      }
+
+      return `
+        <svg width="${width}" height="${height}" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" class="overflow-visible">
+          ${innerContent}
+        </svg>
+      `;
+    }
+
+    /* ========================================== */
+    /* 4. GAME STATE MANAGEMENT                  */
+    /* ========================================== */
+    let gameState = {
+      score: 0,
+      streak: 0,
+      victories: 0,
+      currentTab: 'quem-sou-eu',
+      
+      // Mode 1: Guessing Game State
+      mode1: {
+        secretKing: null,
+        revealedCluesCount: 1,
+        attemptsLeft: 3,
+        potentialReward: 50,
+        roundActive: true
+      },
+
+      // Mode 2: Quiz State
+      mode2: {
+        questionNum: 0,
+        totalQuestions: 10,
+        quizScore: 0,
+        timer: 15,
+        timerInterval: null,
+        currentQuestion: null
+      },
+
+      // Mode 3: Compendium State
+      mode3: {
+        category: 'all',
+        searchQuery: ''
+      }
+    };
+
+    /* ========================================== */
+    /* 5. APP INITIALIZATION & NAVIGATION TABS    */
+    /* ========================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Load saved score if any
+      const savedScore = localStorage.getItem('chem_king_score');
+      if (savedScore) gameState.score = parseInt(savedScore, 10);
+      updateScoreboardDisplays();
+
+      // Initialize Mode 1
+      startNewGuessRound();
+
+      // Render Mode 3 Compendium & Mode 4 Classroom Cards
+      renderCompendium();
+      renderClassroomCards();
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeFunctionModal();
+      });
+    });
+
+    function switchTab(tabId) {
+      audio.playClick();
+      gameState.currentTab = tabId;
+
+      // Update Nav Buttons Style
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'border-amber-400', 'text-amber-400', 'font-bold');
+        btn.classList.add('border-transparent', 'text-slate-400');
+      });
+
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.add('active', 'border-amber-400', 'text-amber-400', 'font-bold');
+        activeBtn.classList.remove('border-transparent', 'text-slate-400');
+      }
+
+      // Hide all tabs
+      document.getElementById('tab-quem-sou-eu').classList.add('hidden');
+      document.getElementById('tab-duelo').classList.add('hidden');
+      document.getElementById('tab-compendio').classList.add('hidden');
+      document.getElementById('tab-sala-aula').classList.add('hidden');
+
+      // Show target tab
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      // Trigger specific tab logic
+      if (tabId === 'duelo' && gameState.mode2.questionNum === 0) {
+        startQuizRound();
+      }
+    }
+
+    function updateScoreboardDisplays() {
+      document.getElementById('score-display').textContent = gameState.score;
+      document.getElementById('streak-display').textContent = gameState.streak;
+      document.getElementById('victories-display').textContent = gameState.victories;
+      localStorage.setItem('chem_king_score', gameState.score.toString());
+    }
+
+    /* ========================================== */
+    /* 6. MODO 1: QUEM SOU EU? LOGIC              */
+    /* ========================================== */
+    function startNewGuessRound() {
+      // Hide win modal if open
+      document.getElementById('win-modal').classList.add('hidden');
+
+      // Pick a random King
+      const randomIndex = Math.floor(Math.random() * ORGANIC_FUNCTIONS.length);
+      gameState.mode1.secretKing = ORGANIC_FUNCTIONS[randomIndex];
+      gameState.mode1.revealedCluesCount = 1;
+      gameState.mode1.attemptsLeft = 3;
+      gameState.mode1.potentialReward = 50;
+      gameState.mode1.roundActive = true;
+
+      // Reset Clues UI
+      updateCluesUI();
+      renderGuessGrid();
+    }
+
+    function updateCluesUI() {
+      const king = gameState.mode1.secretKing;
+      const count = gameState.mode1.revealedCluesCount;
+
+      for (let i = 0; i < 5; i++) {
+        const card = document.getElementById(`clue-card-${i}`);
+        const content = document.getElementById(`clue-content-${i}`);
+        const status = document.getElementById(`clue-status-${i}`);
+
+        if (i < count) {
+          card.classList.remove('opacity-60', 'border-slate-700');
+          card.classList.add('border-amber-500/40', 'bg-slate-900/90');
+          content.textContent = king.clues[i];
+          content.classList.remove('italic', 'text-slate-400');
+          content.classList.add('text-slate-100');
+
+          if (status) {
+            status.textContent = 'Revelada';
+            status.className = 'text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold';
+          }
+        } else {
+          card.classList.add('opacity-60', 'border-slate-700');
+          card.classList.remove('border-amber-500/40', 'bg-slate-900/90');
+          content.textContent = "Clique no botão de revelar pista acima para desbloquear...";
+          content.classList.add('italic', 'text-slate-400');
+          content.classList.remove('text-slate-100');
+
+          if (status) {
+            status.textContent = 'Bloqueada (-10 👑)';
+            status.className = 'text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-semibold';
+          }
+        }
+      }
+
+      // Calculate reward potential
+      // 1 clue = 50, 2 clues = 40, 3 clues = 30, 4 clues = 20, 5 clues = 10
+      gameState.mode1.potentialReward = Math.max(10, 50 - (count - 1) * 10);
+      document.getElementById('potential-reward').textContent = `+${gameState.mode1.potentialReward} 👑`;
+
+      // Update button state
+      const btn = document.getElementById('btn-reveal-clue');
+      if (count >= 5) {
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    function revealNextClue() {
+      if (gameState.mode1.revealedCluesCount < 5 && gameState.mode1.roundActive) {
+        audio.playClue();
+        gameState.mode1.revealedCluesCount++;
+        updateCluesUI();
+      }
+    }
+
+    function renderGuessGrid() {
+      const grid = document.getElementById('guess-grid');
+      const familyFilter = document.getElementById('guess-family-filter').value;
+      grid.innerHTML = '';
+
+      ORGANIC_FUNCTIONS.forEach(fn => {
+        if (familyFilter !== 'all' && fn.category !== familyFilter) return;
+
+        const btn = document.createElement('button');
+        btn.className = 'glass-card glass-card-hover p-3 rounded-xl border border-amber-500/20 flex flex-col items-center text-center justify-between gap-2 group transition-all text-xs font-bold hover:border-amber-400';
+        btn.onclick = () => handlePlayerGuess(fn);
+
+        btn.innerHTML = `
+          <div class="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center font-serif text-xs group-hover:bg-amber-500 group-hover:text-royal-950 transition-colors">
+            ${fn.id}
+          </div>
+          <span class="text-slate-200 group-hover:text-amber-300 transition-colors leading-tight">${fn.name}</span>
+          <span class="text-[10px] text-slate-400 font-mono font-normal">${fn.suffix}</span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function filterGuessGrid() {
+      audio.playClick();
+      renderGuessGrid();
+    }
+
+    function handlePlayerGuess(guessedFunction) {
+      if (!gameState.mode1.roundActive) return;
+
+      const secret = gameState.mode1.secretKing;
+
+      if (guessedFunction.id === secret.id) {
+        // CORRECT GUESS!
+        audio.playWin();
+        gameState.mode1.roundActive = false;
+        
+        const earned = gameState.mode1.potentialReward;
+        gameState.score += earned;
+        gameState.streak += 1;
+        gameState.victories += 1;
+        updateScoreboardDisplays();
+
+        // Show Win Modal
+        document.getElementById('win-king-name').textContent = secret.name;
+        document.getElementById('win-points-earned').textContent = `+${earned} 👑 Coroas de Ouro!`;
+        document.getElementById('win-modal').classList.remove('hidden');
+
+      } else {
+        // INCORRECT GUESS!
+        audio.playError();
+        gameState.mode1.attemptsLeft--;
+        gameState.streak = 0;
+        updateScoreboardDisplays();
+
+        if (gameState.mode1.attemptsLeft > 0) {
+          alert(`Incorreto! O Rei NÃO é "${guessedFunction.name}".\nTentativas restantes nesta rodada: ${gameState.mode1.attemptsLeft}`);
+        } else {
+          alert(`Suas tentativas acabaram!\nO Rei Misterioso era: ${secret.name}.\nUma nova rodada será iniciada!`);
+          startNewGuessRound();
+        }
+      }
+    }
+
+    /* ========================================== */
+    /* 7. MODO 2: DUELO DOS REINOS (QUIZ) LOGIC   */
+    /* ========================================== */
+    function startQuizRound() {
+      gameState.mode2.questionNum = 0;
+      gameState.mode2.quizScore = 0;
+      nextQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      clearInterval(gameState.mode2.timerInterval);
+
+      gameState.mode2.questionNum++;
+      if (gameState.mode2.questionNum > gameState.mode2.totalQuestions) {
+        // Quiz Round Complete!
+        audio.playWin();
+        alert(`🎉 Duelo Concluído!\nSua Pontuação Final no Quiz foi: ${gameState.mode2.quizScore} Pontos!`);
+        gameState.mode2.questionNum = 0;
+        switchTab('quem-sou-eu');
+        return;
+      }
+
+      document.getElementById('quiz-question-num').textContent = `${gameState.mode2.questionNum} / ${gameState.mode2.totalQuestions}`;
+      document.getElementById('quiz-score-display').textContent = gameState.mode2.quizScore;
+
+      // Pick random question type
+      const targetFn = ORGANIC_FUNCTIONS[Math.floor(Math.random() * ORGANIC_FUNCTIONS.length)];
+      const qTypes = ['formula', 'suffix', 'example', 'group', 'polarity'];
+      const qType = qTypes[Math.floor(Math.random() * qTypes.length)];
+
+      let questionText = "";
+      let showSVG = false;
+
+      switch(qType) {
+        case 'formula':
+          questionText = `Qual Rei (Função Orgânica) é representado pela seguinte notação / estrutura química?`;
+          showSVG = true;
+          break;
+        case 'suffix':
+          questionText = `Qual função orgânica possui o sufixo oficial IUPAC "${targetFn.suffix}"?`;
+          break;
+        case 'example':
+          questionText = `O composto ou aplicação "${targetFn.example.split(',')[0]}" pertence a qual função orgânica?`;
+          break;
+        case 'group':
+          questionText = `Qual das funções apresenta o grupo funcional "${targetFn.group}"?`;
+          break;
+        case 'polarity':
+          questionText = `Qual função apresenta força intermolecular dominada por "${targetFn.intermolecular}"?`;
+          break;
+      }
+
+      document.getElementById('quiz-question-text').textContent = questionText;
+
+      const svgContainer = document.getElementById('quiz-svg-container');
+      if (showSVG) {
+        svgContainer.innerHTML = generateStructureSVG(targetFn.svgType, 240, 90);
+      } else {
+        svgContainer.innerHTML = '';
+      }
+
+      // Generate 4 Options (1 correct, 3 distractors)
+      let distractors = ORGANIC_FUNCTIONS.filter(f => f.id !== targetFn.id);
+      distractors.sort(() => 0.5 - Math.random());
+      const options = [targetFn, distractors[0], distractors[1], distractors[2]];
+      options.sort(() => 0.5 - Math.random());
+
+      const optionsContainer = document.getElementById('quiz-options-container');
+      optionsContainer.innerHTML = '';
+
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'glass-card glass-card-hover p-4 rounded-xl border border-amber-500/30 font-bold text-sm text-slate-100 hover:border-amber-400 hover:text-amber-300 transition-all text-left flex items-center justify-between';
+        btn.onclick = () => handleQuizAnswer(opt.id === targetFn.id, btn);
+        btn.innerHTML = `
+          <span>${opt.name}</span>
+          <i class="fa-solid fa-chevron-right text-xs text-amber-400"></i>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Start Timer (15s)
+      gameState.mode2.timer = 15;
+      updateQuizTimerUI();
+      gameState.mode2.timerInterval = setInterval(() => {
+        gameState.mode2.timer--;
+        updateQuizTimerUI();
+        if (gameState.mode2.timer <= 0) {
+          clearInterval(gameState.mode2.timerInterval);
+          audio.playError();
+          alert('⏰ O tempo acabou para este duelo!');
+          nextQuizQuestion();
+        }
+      }, 1000);
+    }
+
+    function updateQuizTimerUI() {
+      document.getElementById('quiz-timer').textContent = `${gameState.mode2.timer}s`;
+      const pct = (gameState.mode2.timer / 15) * 100;
+      document.getElementById('quiz-timer-bar').style.width = `${pct}%`;
+    }
+
+    function handleQuizAnswer(isCorrect, btnElement) {
+      clearInterval(gameState.mode2.timerInterval);
+
+      if (isCorrect) {
+        audio.playWin();
+        btnElement.classList.add('bg-emerald-600', 'border-emerald-400', 'text-white');
+        const points = 100 + (gameState.mode2.timer * 10);
+        gameState.mode2.quizScore += points;
+        gameState.score += 20;
+        updateScoreboardDisplays();
+      } else {
+        audio.playError();
+        btnElement.classList.add('bg-rose-600', 'border-rose-400', 'text-white');
+      }
+
+      setTimeout(() => {
+        nextQuizQuestion();
+      }, 1000);
+    }
+
+    /* ========================================== */
+    /* 8. MODO 3: SALÃO DOS REIS (COMPÊNDIO)     */
+    /* ========================================== */
+    function setCompendiumCategory(cat) {
+      audio.playClick();
+      gameState.mode3.category = cat;
+
+      document.querySelectorAll('.comp-cat-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-500', 'text-royal-950', 'font-bold');
+        btn.classList.add('bg-slate-800', 'text-slate-300', 'font-semibold');
+      });
+
+      const activeBtn = document.getElementById(`cat-btn-${cat}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-800', 'text-slate-300', 'font-semibold');
+        activeBtn.classList.add('bg-amber-500', 'text-royal-950', 'font-bold');
+      }
+
+      renderCompendium();
+    }
+
+    function renderCompendium() {
+      const grid = document.getElementById('compendium-grid');
+      const search = document.getElementById('compendium-search').value.toLowerCase().trim();
+      const category = gameState.mode3.category;
+
+      grid.innerHTML = '';
+
+      const filtered = ORGANIC_FUNCTIONS.filter(fn => {
+        const matchesCat = (category === 'all' || fn.category === category);
+        const matchesSearch = (
+          fn.name.toLowerCase().includes(search) ||
+          fn.suffix.toLowerCase().includes(search) ||
+          fn.group.toLowerCase().includes(search) ||
+          fn.example.toLowerCase().includes(search)
+        );
+        return matchesCat && matchesSearch;
+      });
+
+      filtered.forEach(fn => {
+        const card = document.createElement('div');
+        card.className = 'glass-card glass-card-hover p-5 rounded-2xl border border-amber-500/20 flex flex-col justify-between gap-4';
+
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                ${fn.categoryLabel}
+              </span>
+              <span class="font-mono text-xs text-amber-400 bg-royal-950 px-2 py-0.5 rounded border border-amber-500/20">
+                ${fn.suffix}
+              </span>
+            </div>
+
+            <h3 class="font-serif font-bold text-xl text-slate-100">${fn.name}</h3>
+
+            <!-- SVG Structure Thumbnail -->
+            <div class="bg-royal-950/80 p-3 rounded-xl border border-amber-500/10 flex justify-center">
+              ${generateStructureSVG(fn.svgType, 180, 70)}
+            </div>
+
+            <div class="space-y-1 text-xs">
+              <div class="text-slate-300"><strong class="text-amber-400">Grupo:</strong> ${fn.group}</div>
+              <div class="text-slate-300"><strong class="text-amber-400">Força:</strong> ${fn.intermolecular}</div>
+              <div class="text-slate-400 line-clamp-2"><strong class="text-amber-400">Ex:</strong> ${fn.example}</div>
+            </div>
+          </div>
+
+          <button onclick="openFunctionModal(${fn.id})" class="w-full py-2 rounded-xl bg-royal-900 hover:bg-royal-800 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center justify-center gap-2 transition-all">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <span>Ver Detalhes Completos</span>
+          </button>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function openFunctionModal(fnId) {
+      audio.playClick();
+      const fn = ORGANIC_FUNCTIONS.find(f => f.id === fnId);
+      if (!fn) return;
+
+      document.getElementById('modal-title').textContent = fn.name;
+      document.getElementById('modal-badge-cat').textContent = fn.categoryLabel;
+      document.getElementById('modal-suffix').textContent = `Sufixo: ${fn.suffix}`;
+      document.getElementById('modal-svg').innerHTML = generateStructureSVG(fn.svgType, 240, 90);
+      document.getElementById('modal-group').textContent = fn.group;
+      document.getElementById('modal-formula').textContent = fn.formula;
+      document.getElementById('modal-intermolecular').textContent = fn.intermolecular;
+      document.getElementById('modal-polarity').textContent = fn.polarity;
+      document.getElementById('modal-properties').textContent = fn.properties;
+      document.getElementById('modal-examples').textContent = fn.example;
+
+      document.getElementById('function-modal').classList.remove('hidden');
+    }
+
+    function closeFunctionModal() {
+      document.getElementById('function-modal').classList.add('hidden');
+    }
+
+    /* ========================================== */
+    /* 9. MODO 4: SALA DE AULA & CARTAS IMPRESSÃO */
+    /* ========================================== */
+    function renderClassroomCards() {
+      const previewContainer = document.getElementById('classroom-cards-preview');
+      const printGrid = document.getElementById('print-cards-grid');
+
+      previewContainer.innerHTML = '';
+      printGrid.innerHTML = '';
+
+      ORGANIC_FUNCTIONS.forEach(fn => {
+        // Preview Card HTML
+        const prevCard = document.createElement('div');
+        prevCard.className = 'glass-card p-4 rounded-xl border border-amber-500/30 space-y-3';
+        prevCard.innerHTML = `
+          <div class="flex items-center justify-between border-b border-amber-500/20 pb-2">
+            <span class="font-serif font-bold text-amber-400 text-sm">#${fn.id} ${fn.name}</span>
+            <span class="text-[10px] font-mono bg-royal-950 px-2 py-0.5 rounded text-amber-300 border border-amber-500/20">${fn.suffix}</span>
+          </div>
+          <div class="bg-royal-950/80 p-2 rounded-lg flex justify-center">
+            ${generateStructureSVG(fn.svgType, 160, 60)}
+          </div>
+          <div class="text-[11px] text-slate-300 space-y-1">
+            <p><strong>Grupo:</strong> ${fn.group}</p>
+            <p><strong>Ex:</strong> ${fn.example.split(',')[0]}</p>
+          </div>
+        `;
+        previewContainer.appendChild(prevCard);
+
+        // Printable Card HTML (@media print)
+        const printCard = document.createElement('div');
+        printCard.className = 'printable-card';
+        printCard.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #000; padding-bottom: 6px; margin-bottom: 8px;">
+            <strong style="font-family: 'Cinzel', serif; font-size: 14pt;">#${fn.id} ${fn.name.toUpperCase()}</strong>
+            <span style="font-family: monospace; font-size: 10pt; background: #eee; padding: 2px 6px; border-radius: 4px;">Sufixo: ${fn.suffix}</span>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-bottom: 8px;">
+            <div style="flex: 1; border: 1px stroke #ccc; padding: 4px; text-align: center;">
+              ${generateStructureSVG(fn.svgType, 150, 55)}
+            </div>
+            <div style="flex: 1; font-size: 9pt;">
+              <p><strong>Fórmula:</strong> ${fn.formula}</p>
+              <p><strong>Grupo:</strong> ${fn.group}</p>
+              <p><strong>Força:</strong> ${fn.intermolecular}</p>
+            </div>
+          </div>
+
+          <div style="font-size: 8.5pt; border-top: 1px dashed #666; padding-top: 6px;">
+            <strong>PISTAS PARA O JOGO "REI DE TESTA" OU DUELO:</strong>
+            <ol style="margin-left: 14px; margin-top: 4px;">
+              ${fn.clues.map(c => `<li style="margin-bottom: 2px;">${c}</li>`).join('')}
+            </ol>
+          </div>
+        `;
+        printGrid.appendChild(printCard);
+      });
+    }
+  </script>
+</body>
+</html>
